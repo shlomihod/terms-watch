@@ -33,6 +33,12 @@ content_artifacts:
     marker: "We are changing how we show ads to UK users"
     block:
       - "_We are changing how we show ads to UK users. Our new [Privacy Policy for UK users](https://www.tiktok.com/legal/page/global/privacy-policy-eea-new/en) comes into effect on 11 November 2026 or, if you are in the UK, when you make a choice about ads._"
+  - name: tiktok-uk-ads-privacy-notice-2027   # same notice with the 30 June 2027 date, toggled in/out since 2026-11-16
+    services: ["TikTok"]
+    documentType: "Privacy Policy"
+    marker: "We are changing how we show ads to UK users"
+    block:
+      - "_We are changing how we show ads to UK users. Our new [Privacy Policy for UK users](https://www.tiktok.com/legal/page/global/privacy-policy-eea-new/en) comes into effect on 30 June 2027 or, if you are in the UK, when you make a choice about ads._"
   - name: youtube-monetisation-header-image   # header image URL alternates between two CDN hosts since 2026-07-16
     services: ["YouTube"]
     documentType: "Content Monetisation Policy"
