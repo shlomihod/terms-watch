@@ -25,7 +25,7 @@
 // with block_b instead require the net change to be exactly block↔block_b in either
 // direction). This does NOT distinguish a genuine block-removal from an artifact — so
 // review the dry-run before --apply. The flip is reversible (row stays visible under "Include minor changes" and
-// fetchable by id); RSS may lag ~1h (Cache-Control max-age=3600), as may the site's RSC cache.
+// fetchable by id); RSS may lag ~1h at the CDN (s-maxage=3600, longer if the DB errors: stale-if-error).
 
 import { PrismaClient } from '@prisma/client';
 import {
@@ -154,7 +154,7 @@ async function main() {
     console.log(`\n✓ Flagged ${res.count} change(s) as tracking errors (isMinorChange=true, diffSummary set).`);
     console.log('  flipped ids:');
     for (const id of matchedIds) console.log(`    ${id}`);
-    console.log('⚠️  RSS (app/rss/route.ts) has Cache-Control max-age=3600; flagged items may linger in RSS up to ~1h. Feed/API update on next request (the site\'s RSC cache may also lag).');
+    console.log('⚠️  RSS (app/rss/route.ts) is CDN-cached (s-maxage=3600); flagged items may linger in RSS up to ~1h. The site and API update on the next request.');
   } finally {
     await prisma.$disconnect();
   }

@@ -114,6 +114,7 @@ export async function GET() {
       },
     });
   } catch (error) {
+    console.error('[rss]', error);
     return NextResponse.json(
       { error: 'Failed to generate RSS feed' },
       { status: 500 }

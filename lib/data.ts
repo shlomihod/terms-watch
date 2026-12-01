@@ -34,6 +34,7 @@ export async function getChanges() {
       commitDate: change.commitDate.toISOString(),
     }));
   } catch (error) {
+    console.error('[data] getChanges', error);
     return [];
   }
 }
@@ -78,6 +79,7 @@ export const getFilterOptions = cache(async (filters: FilterOptionsFilters = {})
       documentTypes: documentTypes.map(dt => dt.documentType),
     };
   } catch (error) {
+    console.error('[data] getFilterOptions', error);
     return { services: [], documentTypes: [] };
   }
 });

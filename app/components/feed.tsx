@@ -73,7 +73,7 @@ export function Feed({ initialChanges, availableServices, availableDocumentTypes
       } else {
         setHasMore(false);
       }
-    } catch (error) {
+    } catch {
       setHasMore(false);
     } finally {
       setLoadingMore(false);
@@ -144,7 +144,7 @@ export function Feed({ initialChanges, availableServices, availableDocumentTypes
       if ((data.changes?.length || 0) >= data.total) {
         setHasMore(false);
       }
-    } catch (error) {
+    } catch {
       setChanges([]);
       setHasMore(false);
     } finally {

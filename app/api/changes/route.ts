@@ -82,6 +82,7 @@ export async function GET(request: NextRequest) {
       offset,
     });
   } catch (error) {
+    console.error('[api/changes]', error);
     return NextResponse.json(
       { error: 'Failed to fetch changes' },
       { status: 500 }
